@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PlanetSettings" format=3 uid="uid://bme4qim48bw43"]
+
+[ext_resource type="Script" uid="uid://d0ealap6bma6p" path="res://resources/planets/planet_settings.gd" id="1_ujato"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ymhk8"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jptmo"]
+
+[resource]
+script = ExtResource("1_ujato")
+terrain_noise = SubResource("FastNoiseLite_jptmo")
+continent_mask = SubResource("FastNoiseLite_ymhk8")
+metadata/_custom_type_script = "uid://d0ealap6bma6p"
