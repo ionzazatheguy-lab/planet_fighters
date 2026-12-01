@@ -1,26 +1,34 @@
 extends CanvasLayer
 
 @export var settings:PlanetSettings
+@export var shader_setting:ShaderMaterial
+var default_setting:PlanetSettings
 
 #mountains
-@onready var planet_maker: Label = $HBoxContainer/VBoxContainer/Planet_maker
-@onready var mountain_height: Label = $HBoxContainer/VBoxContainer/mountain_height
-@onready var mountain_height_hs: HScrollBar = $HBoxContainer/VBoxContainer/mountain_height_hs
-@onready var mountain_exponent: Label = $HBoxContainer/VBoxContainer/mountain_exponent
-@onready var mountain_exponent_hs: HScrollBar = $HBoxContainer/VBoxContainer/mountain_exponent_hs
+@onready var planet_maker: Label = $mesh/VBoxContainer/Planet_maker
+@onready var mountain_height: Label = $mesh/VBoxContainer/mountain_height
+@onready var mountain_height_hs: HScrollBar = $mesh/VBoxContainer/mountain_height_hs
+@onready var mountain_exponent: Label = $mesh/VBoxContainer/mountain_exponent
+@onready var mountain_exponent_hs: HScrollBar = $mesh/VBoxContainer/mountain_exponent_hs
+
 
 #noise
-@onready var noise_textture: Label = $HBoxContainer/VBoxContainer2/Noise_textture
-@onready var seed: Label = $HBoxContainer/VBoxContainer2/seed
-@onready var seed_picker: SpinBox = $HBoxContainer/VBoxContainer2/seed_picker
-@onready var noise_zoom: Label = $HBoxContainer/VBoxContainer2/noise_zoom
-@onready var noise_zoom_hs: HScrollBar = $HBoxContainer/VBoxContainer2/noise_zoom_hs
+@onready var noise_textture: Label = $mesh/VBoxContainer/Noise_textture
+@onready var seed: Label = $mesh/VBoxContainer/seed
+@onready var seed_picker: SpinBox = $mesh/VBoxContainer/seed_picker
+@onready var noise_zoom: Label = $mesh/VBoxContainer/noise_zoom
+@onready var noise_zoom_hs: HScrollBar = $mesh/VBoxContainer/noise_zoom_hs
+
+@onready var reset: Button = $mesh/VBoxContainer/reset
+
 
 
 
 func _ready() -> void:
+	
 	if settings == null:
 		settings = PlanetSettings.new()
+	default_setting = settings.duplicate(true)
 
 	# Configure ranges (adjust min/max/step to taste)
 	mountain_height_hs.min_value = 0.0
@@ -35,9 +43,9 @@ func _ready() -> void:
 	seed_picker.max_value = 2147483647
 	seed_picker.step = 1
 
-	noise_zoom_hs.min_value = 1.0
-	noise_zoom_hs.max_value = 100.0
-	noise_zoom_hs.step = 0.5
+	noise_zoom_hs.min_value = 0.01
+	noise_zoom_hs.max_value = 0.2
+	noise_zoom_hs.step = 0.01
 
 	_sync_from_settings()
 	_connect_signals()
@@ -49,7 +57,7 @@ func _sync_from_settings() -> void:
 
 	if settings.terrain_noise:
 		seed_picker.value = settings.terrain_noise.seed
-	noise_zoom_hs.value = settings.terrain_scale
+		noise_zoom_hs.value = settings.terrain_noise.frequency
 
 func _connect_signals() -> void:
 	mountain_height_hs.value_changed.connect(func(v: float) -> void:
@@ -64,6 +72,32 @@ func _connect_signals() -> void:
 			settings.emit_changed()
 	)
 	noise_zoom_hs.value_changed.connect(func(v: float) -> void:
-		settings.terrain_scale = v
+		if settings.terrain_noise:
+			settings.terrain_noise.frequency = v
+			settings.emit_changed()
 	)
 	
+
+
+func _on_reset_pressed() -> void:
+	if default_setting == null:
+		return
+	
+	settings.mountain_height = default_setting.mountain_height
+	settings.mountain_exponent = default_setting.mountain_exponent
+	settings.mask_sharpness = default_setting.mask_sharpness
+	settings.terrain_scale = default_setting.terrain_scale
+	
+	if default_setting.terrain_noise:
+		if settings.terrain_noise == null:
+			settings.terrain_noise = FastNoiseLite.new()
+		settings.terrain_noise.frequency = default_setting.terrain_noise.frequency
+		settings.terrain_noise.seed = default_setting.terrain_noise.frequency
+	
+	if default_setting.continent_mask:
+			if settings.continent_mask == null:
+				settings.continent_mask = FastNoiseLite.new()
+			settings.continent_mask.seed = default_setting.continent_mask.seed
+			settings.continent_mask.frequency = default_setting.continent_mask.frequency
+	_sync_from_settings()
+	settings.emit_changed()

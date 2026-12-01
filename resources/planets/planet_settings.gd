@@ -31,6 +31,9 @@ class_name PlanetSettings
 			terrain_noise.changed.connect(emit_changed)
 		emit_changed()
 
+
+	
+
 @export var terrain_scale:float = 35.0:
 	set(v):
 		terrain_scale = v
