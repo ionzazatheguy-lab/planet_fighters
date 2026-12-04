@@ -115,7 +115,7 @@ settings = ExtResource("4_efh0f")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016525269, -0.06193924, -0.034508705)
 cam_distance = 25.0
 max_zoom_in = 25.0
-max_zoom_out = 25.0
+max_zoom_out = 40.0
 
 [node name="Camera3D" type="Camera3D" parent="cam" unique_id=1795319881]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
@@ -123,6 +123,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2098666796]
 script = ExtResource("6_8wxcd")
 settings = ExtResource("4_efh0f")
+shader_setting = ExtResource("3_qqvlr")
 
 [node name="mesh" type="HBoxContainer" parent="CanvasLayer" unique_id=835957683]
 offset_right = 278.0
@@ -257,6 +258,17 @@ text = "shader colors"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="deep" type="Label" parent="CanvasLayer/mesh/shaders" unique_id=1657044594]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qqvlr")
+text = "deep"
+
+[node name="deep_cp" type="ColorPickerButton" parent="CanvasLayer/mesh/shaders" unique_id=894621675]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_8wxcd")
+text = "_"
+
 [node name="low_color" type="Label" parent="CanvasLayer/mesh/shaders" unique_id=1205302269]
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
@@ -290,4 +302,11 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_8wxcd")
 text = "_"
 
+[node name="reset_shaders" type="Button" parent="CanvasLayer/mesh/shaders" unique_id=583702905]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_8wxcd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_feike")
+text = "Reset to default"
+
 [connection signal="pressed" from="CanvasLayer/mesh/VBoxContainer/reset" to="CanvasLayer" method="_on_reset_pressed"]
+[connection signal="pressed" from="CanvasLayer/mesh/shaders/reset_shaders" to="CanvasLayer" method="_on_reset_shaders_pressed"]

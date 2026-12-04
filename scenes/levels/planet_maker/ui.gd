@@ -3,6 +3,7 @@ extends CanvasLayer
 @export var settings:PlanetSettings
 @export var shader_setting:ShaderMaterial
 var default_setting:PlanetSettings
+var default_shader_setting:ShaderMaterial
 
 #mountains
 @onready var planet_maker: Label = $mesh/VBoxContainer/Planet_maker
@@ -21,6 +22,24 @@ var default_setting:PlanetSettings
 
 @onready var reset: Button = $mesh/VBoxContainer/reset
 
+#shaders
+
+@onready var shader: Label = $mesh/shaders/shader
+@onready var low: Label = $mesh/shaders/low
+@onready var low_hs: HScrollBar = $mesh/shaders/low_hs
+@onready var mid: Label = $mesh/shaders/mid
+@onready var mid_hs: HScrollBar = $mesh/shaders/mid_hs
+@onready var high: Label = $mesh/shaders/high
+@onready var high_hs: HScrollBar = $mesh/shaders/high_hs
+@onready var shader_colors: Label = $mesh/shaders/shader_colors
+@onready var deep: Label = $mesh/shaders/deep
+@onready var deep_cp: ColorPickerButton = $mesh/shaders/deep_cp
+@onready var low_color: Label = $mesh/shaders/low_color
+@onready var low_cp: ColorPickerButton = $mesh/shaders/low_cp
+@onready var medium_coloir: Label = $mesh/shaders/medium_coloir
+@onready var medium_cp: ColorPickerButton = $mesh/shaders/medium_cp
+@onready var high_color: Label = $mesh/shaders/high_color
+@onready var high_cp: ColorPickerButton = $mesh/shaders/high_cp
 
 
 
@@ -29,24 +48,26 @@ func _ready() -> void:
 	if settings == null:
 		settings = PlanetSettings.new()
 	default_setting = settings.duplicate(true)
+	if shader_setting == null :
+		shader_setting  = ShaderMaterial.new()
+	default_shader_setting = shader_setting.duplicate(true)
 
 	# Configure ranges (adjust min/max/step to taste)
-	mountain_height_hs.min_value = 0.0
-	mountain_height_hs.max_value = 10.0
-	mountain_height_hs.step = 0.05
+	set_values(mountain_height_hs , 0.0 , 10.0 , 0.015)
 
-	mountain_exponent_hs.min_value = 0.1
-	mountain_exponent_hs.max_value = 3.0
-	mountain_exponent_hs.step = 0.05
+	set_values(mountain_exponent_hs,0.1 , 3.0 , 0.05)
 
-	seed_picker.min_value = -2147483648
-	seed_picker.max_value = 2147483647
-	seed_picker.step = 1
+	set_values(seed_picker , -2147483648 , 2147483647 , 1)
 
-	noise_zoom_hs.min_value = 0.01
-	noise_zoom_hs.max_value = 0.2
-	noise_zoom_hs.step = 0.01
-
+	set_values(noise_zoom_hs , 0.01 , 0.2 , 0.01)
+	
+#	shader vallues
+	var shaders_names = [low_hs,mid_hs , high_hs]
+	for i in shaders_names:
+		set_values(i , 0.0 , 1.0 , 0.01)
+	
+	
+	
 	_sync_from_settings()
 	_connect_signals()
 	
@@ -54,7 +75,14 @@ func _ready() -> void:
 func _sync_from_settings() -> void:
 	mountain_height_hs.value = settings.mountain_height
 	mountain_exponent_hs.value = settings.mountain_exponent
-
+	low_hs.value  = shader_setting.get_shader_parameter("level_low")
+	mid_hs.value  = shader_setting.get_shader_parameter("level_mid")
+	high_hs.value  = shader_setting.get_shader_parameter("level_high")
+	deep_cp.color = shader_setting.get_shader_parameter("color_deep")
+	low_cp.color = shader_setting.get_shader_parameter("color_low")
+	medium_cp.color = shader_setting.get_shader_parameter("color_mid")
+	high_cp.color = shader_setting.get_shader_parameter("color_high")
+	
 	if settings.terrain_noise:
 		seed_picker.value = settings.terrain_noise.seed
 		noise_zoom_hs.value = settings.terrain_noise.frequency
@@ -76,8 +104,22 @@ func _connect_signals() -> void:
 			settings.terrain_noise.frequency = v
 			settings.emit_changed()
 	)
-	
-
+	var sliders = {
+		low_hs : "level_low",
+		mid_hs : "level_mid",
+		high_hs: "level_high"
+	}
+	for slider in sliders:
+		slider.value_changed.connect(_set_shader.bind(sliders[slider]))
+#		bind() passes the parameter name after the signal's own value
+	var color_pickers = {
+		deep_cp : "color_deep",
+		low_cp : "color_low",
+		medium_cp : "color_med",
+		high_cp : "color_high"
+	}
+	for color in color_pickers:
+		color.color_changed.connect(_set_shader.bind(color_pickers[color]))
 
 func _on_reset_pressed() -> void:
 	if default_setting == null:
@@ -101,3 +143,20 @@ func _on_reset_pressed() -> void:
 			settings.continent_mask.frequency = default_setting.continent_mask.frequency
 	_sync_from_settings()
 	settings.emit_changed()
+
+
+func _on_reset_shaders_pressed() -> void:
+	if default_shader_setting == null:
+		return
+	var params = ["level_low", "level_mid", "level_high", "color_deep", "color_low", "color_mid", "color_high"]
+	for p in params :
+		shader_setting.set_shader_parameter(p, default_shader_setting.get_shader_parameter(p))
+	
+
+func set_values(hs, min , max ,step):
+	hs.max_value = max
+	hs.min_value = min
+	hs.step = step
+	
+func _set_shader(value: Variant, param: String) -> void:
+	shader_setting.set_shader_parameter(param, value)
