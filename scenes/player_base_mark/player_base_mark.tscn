@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bb7njdpc0jkb7"]
+
+[ext_resource type="Script" uid="uid://bjldqym2n8043" path="res://scenes/player_base_mark/player_base_mark.gd" id="1_hq7tr"]
+[ext_resource type="PackedScene" uid="uid://xreljynec73f" path="res://ASSETS/PLAYER_BASE/player_base.tscn" id="2_48ew8"]
+
+[node name="Player_base_mark" type="Marker3D" unique_id=2093671900]
+script = ExtResource("1_hq7tr")
+metadata/_custom_type_script = "uid://fuqh6pp0ee8u"
+
+[node name="player_base" parent="." unique_id=1231380769 instance=ExtResource("2_48ew8")]

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dpmqmvw5isfmy"]
+
+[ext_resource type="Script" uid="uid://chj0b6wretsni" path="res://components/enemy_spawner/enemy_spawner.gd" id="1_kafv3"]
+
+[node name="planet_spawner" type="Marker3D" unique_id=719704730]
+script = ExtResource("1_kafv3")

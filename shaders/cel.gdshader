@@ -11,22 +11,22 @@ uniform float stripe_scale : hint_range(0.0, 50.0) = 15.0;
 varying vec3 world_pos;
 
 void vertex() {
-    world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
 void light() {
-    float NdotL = dot(NORMAL, LIGHT);
-    float lit = step(0.0, NdotL); // HARD cutoff, no smoothstep = no blend
+	float NdotL = dot(NORMAL, LIGHT);
+	float lit = step(0.0, NdotL); // HARD cutoff, no smoothstep = no blend
 
-    // diagonal stripes using rotated world-space coords
-    float c = cos(stripe_angle);
-    float s = sin(stripe_angle);
-    float diag = world_pos.x * c + world_pos.y * s;
-    float stripe = step(stripe_width, fract(diag * stripe_scale));
+	// diagonal stripes using rotated world-space coords
+	float c = cos(stripe_angle);
+	float s = sin(stripe_angle);
+	float diag = world_pos.x * c + world_pos.y * s;
+	float stripe = step(stripe_width, fract(diag * stripe_scale));
 
-    vec3 base = mix(dark_color.rgb, light_color.rgb, lit);
-    // only apply stripes where it's dark (lit == 0)
-    vec3 final_col = mix(mix(stripe_color.rgb, dark_color.rgb, stripe), base, lit);
+	vec3 base = mix(dark_color.rgb, light_color.rgb, lit);
+	// only apply stripes where it's dark (lit == 0)
+	vec3 final_col = mix(mix(stripe_color.rgb, dark_color.rgb, stripe), base, lit);
 
-    DIFFUSE_LIGHT = final_col;
+	DIFFUSE_LIGHT = final_col;
 }

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b1mgjnpgy4v2g"]
+
+[ext_resource type="Script" uid="uid://fuqh6pp0ee8u" path="res://components/planet_components/planet_marker/planet_marker.gd" id="1_xcgnq"]
+
+[node name="planet_marker" type="Marker3D" unique_id=624794900]
+script = ExtResource("1_xcgnq")
