@@ -3,13 +3,14 @@ extends Node3D
 @export var mouse_sensitivity := 0.003
 @export var max_zoom_in := 2.0  # minimal distance (closest)
 @export var max_zoom_out := 10.0  # maximal distance (farthest)
-@export var zoom_speed := 0.5     # step per wheel tick
+@export var zoom_speed := 0.5  # step per wheel tick
 var dragging = false
-@export var friction := 4.0          # higher = stops coasting faster
+@export var friction := 4.0   # higher = stops coasting faster
 @export var pitch_limit_deg := 89.0  # stop it flipping over the top
 var zoom_dist := 0.0
 @onready var cam = $Camera3D
 
+var menu_scene_path = "res://scenes/levels/main_menu/main_menu.tscn"
 func _ready():
 	cam.position.z = -cam_distance
 	zoom_dist = -cam.transform.origin.z
@@ -29,6 +30,13 @@ var yaw = 0.0
 var pitch = 0.0
 
 func _input(event):
+	if event.is_action_pressed("esc"): 
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		get_tree().change_scene_to_file(menu_scene_path)
+		
+		return
+	
+	
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			dragging = event.pressed

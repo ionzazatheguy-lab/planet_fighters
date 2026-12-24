@@ -134,7 +134,7 @@ shape = SubResource("BoxShape3D_p7ofa")
 transform = Transform3D(-0.2, 1.7484556e-08, 0, -1.7484556e-08, -0.2, 0, 0, 0, 0.2, 0, 0.057326317, 0)
 
 [node name="PlanetSurfaceMarker4" type="Marker3D" parent="player_bases" unique_id=996515940 node_paths=PackedStringArray("planet")]
-transform = Transform3D(0.09368417, -0.100850254, -0.990481, -0.86414766, 0.48583418, -0.13120237, -0.4944413, -0.86821336, 0.041634537, -0.28162995, 1.356719, -2.424534)
+transform = Transform3D(-0.09368416, 0.100850254, 0.99048096, 0.8641476, -0.48583418, 0.13120238, 0.49444127, 0.86821336, -0.041634545, -0.28162995, 1.356719, -2.424534)
 script = ExtResource("9_pg2sw")
 planet = NodePath("../../base_planet")
 metadata/_custom_type_script = "uid://fuqh6pp0ee8u"
