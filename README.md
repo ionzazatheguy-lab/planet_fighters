@@ -1,7 +1,7 @@
 # planet_fighters V1
 a game with procedural planets in godot 4.8 :)
 
-![gameplay]("Screenshot 2026-12-24 at 3.21.14 pm.png")
+![gameplay](shi.png)
 
 WHAT IS IT - 1. A cool thingy where u can make different procedural planets
 			 2.~~A survival game where u make bases and fight aliens~~ - work in progress
