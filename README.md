@@ -24,8 +24,8 @@ The gen code -
 	the resource. Its also stored as vertex color
 	
 NAVIGATION (proto)
-	`build_nav_graph` A* navigation i learned from udemy godot course that im proud of
-	very complex check out on [this website](https://medium.com/@mscansian/a-with-navigation-meshes-246fd9e72424). Though there is still some problems with this
+`build_nav_graph` A* navigation i learned from udemy godot course that im proud of
+very complex check out on [this website](https://medium.com/@mscansian/a-with-navigation-meshes-246fd9e72424). Though there is still some problems with this
 	
 
 AI DECLARATION
